@@ -3799,8 +3799,8 @@
                     const targetRes = getPSPathRes('\$BaseDir', sel.targetProject, sel.targetProject, sel.subfolder);
                     scriptLines.push(`\$targetVideoPath = (Join-Path -Path (${targetRes}) -ChildPath '${escapedVideoName}')`);
                     
-                    scriptLines.push('if (Test-Path -LiteralPath \"\\$sourceVideoPath\") {');
-                    scriptLines.push('    Move-Item -LiteralPath \"\\$sourceVideoPath\" -Destination \"$targetVideoPath\" -Force');
+                    scriptLines.push('if (Test-Path -LiteralPath \"$sourceVideoPath\") {');
+                    scriptLines.push('    Move-Item -LiteralPath \"$sourceVideoPath\" -Destination \"$targetVideoPath\" -Force');
                     scriptLines.push(`    Write-Host "Moved video to: ${escapedTargetProjectPath || '(Root)'}\\${escapedVideoName}"`);
                     scriptLines.push('}');
                     
@@ -3972,13 +3972,13 @@
                         scriptLines.push(`    \$markers += @{ time = 0; rotation = ${rotNum} }`);
                     }
 
-                    scriptLines.push(`    \\$processedVideoPath = (Join-Path -Path (Split-Path -Parent \$sourceVideoPath) -ChildPath ('processed_' + '${escapedVideoName}'))`);
+                    scriptLines.push(`    $processedVideoPath = (Join-Path -Path (Split-Path -Parent \$sourceVideoPath) -ChildPath ('processed_' + '${escapedVideoName}'))`);
                     const isFlipped = sel.editFlipped ? '\$true' : '\$false';
                     const cropArg = sel.crop ? `'${escapePSString(sel.crop)}'` : '\$null';
-                    scriptLines.push(`    Process-Video -sourcePath \$sourceVideoPath -targetPath \\$processedVideoPath -cuts \$cuts -markers \$markers -flipped ${isFlipped} -crop ${cropArg}`);
+                    scriptLines.push(`    Process-Video -sourcePath \$sourceVideoPath -targetPath $processedVideoPath -cuts \$cuts -markers \$markers -flipped ${isFlipped} -crop ${cropArg}`);
                     scriptLines.push(`    if (Test-Path -LiteralPath \"\$processedVideoPath\") {`);
-                    scriptLines.push(`        if (Test-Path -LiteralPath \"\\$sourceVideoPath\") { Remove-Item -LiteralPath \"\\$sourceVideoPath\" -Force }`);
-                    scriptLines.push(`        Move-Item -LiteralPath \"\$processedVideoPath\" -Destination \"\\$sourceVideoPath\" -Force`);
+                    scriptLines.push(`        if (Test-Path -LiteralPath \"\$sourceVideoPath\") { Remove-Item -LiteralPath \"\$sourceVideoPath\" -Force }`);
+                    scriptLines.push(`        Move-Item -LiteralPath \"\$processedVideoPath\" -Destination \"\$sourceVideoPath\" -Force`);
                     scriptLines.push(`        Write-Host "Applied edits to: ${escapedVideoName}"`);
                     scriptLines.push(`    }`);
                 }
